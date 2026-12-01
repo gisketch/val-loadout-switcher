@@ -1,0 +1,35 @@
+[package]
+name = "loadout"
+version = "0.1.0"
+edition = "2024"
+description = "One-click VALORANT settings switcher for shared accounts"
+license = "MIT"
+repository = "https://github.com/gisketch/val-loadout-switcher"
+
+[dependencies]
+gpui = "0.2.2"
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "6"
+flate2 = "1"
+native-tls = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-segmentation = "1"
+ureq = { version = "2.12", default-features = false, features = ["native-tls", "json"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = true

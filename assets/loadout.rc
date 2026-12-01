@@ -1,0 +1,2 @@
+// Resource ID 1 is what GPUI loads as the window icon; Explorer uses it for the exe too.
+1 ICON "loadout.ico"
